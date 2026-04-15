@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - db-data:/app/data
+    environment:
+      - NEWSBRIEF_CLAUDE_PATH=/usr/local/bin/claude
+      - NEWSBRIEF_CLAUDE_MODEL=sonnet
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db-data:
